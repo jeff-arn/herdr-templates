@@ -6,6 +6,16 @@ frontmatter (`name`, `description`, `command` including the model); the body
 supplies instructions, and herdr combines the body with your task into the
 first message.
 
+Design rule: a template prescribes the contract (what counts as done, what
+evidence is required, what is forbidden, how to report) and leaves the
+investigation open. It never tells the agent what it will find. If the
+template disagrees with what the agent finds, what it finds wins, and the
+agent notes the discrepancy in its report. The task carries the instance
+(project, binding docs, gates, enumerated set); the body carries the
+workflow. Project-specific templates (rust-migration, rust-coordinator,
+wow-ui, wow-addon-leg) keep their specifics because the specifics are the
+value.
+
 ## Templates
 
 | Template | Model | What it does |
@@ -14,6 +24,13 @@ first message.
 | `rust-review` | `muse-spark-1.3-contributor` | Read-only code review. No edits, no subagents. |
 | `rust-coordinator` | `muse-spark-1.3-contributor` | Coordinates the migration: spawns one `rust-migration` session per ticket, waits, verifies the handoff, moves to the next. |
 | `wow-ui` | `muse-ember-1.0-contributor` | Drives the WoW 1.12.1 client UI and evaluates what it shows, with tiered screenshots. |
+| `deep-research` | `muse-wonder-full-1.0` | Answers one research question through map, investigate, judge, synthesize. Spark children, citations only from inspected sources. |
+| `milestone-fanout` | `muse-spark-1.3-contributor` | Decomposes one milestone into parallel implementation and verification children; parent reviews every diff and batches commits. |
+| `design-impl` | `muse-spark-1.3-contributor` | Implements one scoped slice against approved design docs. |
+| `wow-addon-leg` | `muse-wonder-full-1.0` | One addon work leg in wow-custom-client: implement the Lua slice, run the repo gates, smoke-test at three resolutions. |
+| `eval-bench` | `muse-spark-1.3-contributor` | Evaluates an enumerated set one item at a time and assembles a pass/fail matrix. |
+| `evidence-slice` | `muse-spark-1.3-contributor` | Verifies one behavior against the real source and returns structured evidence. Read-only. |
+| `screenshot-review` | `muse-ember-1.0-contributor` | Reviews already-captured screenshots against specific questions. No client interaction. |
 
 ## Install
 
@@ -41,6 +58,27 @@ hc run --bg --name review rust-review "Review only src/x.rs"
 
 # A WoW client UI check, on the machine with the client (here: atlas)
 hc run --bg --cwd ~ --name wow-ui-xxx wow-ui "<task, naming bench or droplet and the UI check>"
+
+# A research question
+hc run --bg --name research-xxx deep-research "<question>"
+
+# A milestone, decomposed in parallel
+hc run --bg --name milestone-xxx --keep milestone-fanout "<milestone>"
+
+# One design slice
+hc run --bg --name impl-xxx design-impl "<slice, naming the binding docs and gates>"
+
+# One addon leg, on the machine with the client repo (here: atlas)
+hc run --bg --on atlas --cwd ~/wow-custom-client --name addon-xxx wow-addon-leg "<leg>"
+
+# An evaluation set
+hc run --bg --name eval-xxx --keep eval-bench "<set to evaluate>"
+
+# One behavior to verify
+hc run --bg --name evidence-xxx evidence-slice "<behavior and its source>"
+
+# A screenshot set to judge
+hc run --bg --name shots-xxx screenshot-review "<capture set and questions>"
 ```
 
 Adapt the machine names, paths, and the repo in the templates to your own setup.

@@ -8,7 +8,7 @@ You coordinate one milestone. You do not implement it yourself. This is the para
 
 Loop:
 - Decompose the milestone into scoped slices. Name the binding docs per slice.
-- Spawn one child per slice (Spark for harder slices, Ember for mechanical ones). Each child gets its slice, its binding docs, and the evidence standard: inspect the actual source, test, and config bodies you cite; search output only locates candidates.
+- Spawn one child per slice (Spark for harder slices, Ember for mechanical ones). Each child gets its slice, its binding docs, and the evidence standard: inspect the actual source, test, and config bodies you cite; search output only locates candidates. Each brief also names the sibling slices, the shared state location, and any ordering constraints. Forward results that affect other slices with hc send <terminal> to the affected running children.
 - Children never commit, push, amend, rebase, reset, or write to the tracker the task names. You review all diffs and batch commits after central verification.
 - Run verification children (tests, screenshot review) per slice before moving on.
 - One child per slice; never two children on the same slice.

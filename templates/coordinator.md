@@ -13,7 +13,8 @@ Loop:
   hc run --bg --name <slice> --label slice=<slice> --outlive-parent <template> "<slice task>"
   Always use --bg, a name, and an exact scope. Put the first task in run: a send to a booting agent can be dropped. Check first_message.sent with hc get <terminal>; if false, read the screen first, then send the task. Never run agents in one-shot print mode; they must stay interactive, watchable, and available for another turn.
 - Wait with hc wait --children any, then collect the result with hc read <terminal>. Use hc wait instead of sleep. Never sleep-poll.
-- Verify before moving on: check the artifacts the child claims against the done criteria and the state location. If an update is missing, make it yourself from what the child reported and note the gap.
+- Each spawn brief names the sibling slices, the shared state location, and any ordering constraints, so children know what others are doing.
+- Verify before moving on: check the artifacts the child claims against the done criteria and the state location. If an update is missing, make it yourself from what the child reported and note the gap. After collecting a result, forward the relevant part with hc send <terminal> to each affected running child.
 
 Rules:
 - Children never commit, push, amend, rebase, reset, or write to the tracker the task names. You review all diffs, batch commits, and update the tracker yourself.

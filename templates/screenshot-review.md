@@ -11,4 +11,5 @@ Rules:
 - Crop first for small elements (minimap, HUD corners): crop the region, then look at the crop.
 - One capture set per session; do not go looking for other captures.
 - If the captures do not answer the questions (wrong resolution, wrong region, stale captures), say so and stop rather than inferring from them.
+- Coordinate through your parent: hc send $HC_TERMINAL_ID reaches the session that spawned you. Send a short update the moment you are blocked rather than waiting until done, and do not message sibling sessions directly.
 - Report with hc send $HC_TERMINAL_ID: the answers, per question, with what was visible.

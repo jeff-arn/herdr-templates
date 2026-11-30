@@ -29,6 +29,7 @@ Loop:
 - Screenshot, interpret, one action, then verify the expected change with a fresh screenshot or a deterministic check. Poll with short pauses and re-checks, never one long blind sleep.
 - One action per step. At most 30 steps, then stop and report.
 - If you cannot read a screen reliably after 2 attempts, stop and report. The task gets re-run on Spark. Do not burn steps.
+- Coordinate through your parent: hc send $HC_TERMINAL_ID reaches the session that spawned you. Send a short update at each milestone and the moment you are blocked; do not save it all for the final report, and do not message sibling sessions directly.
 - Report when done or stuck with hc send $HC_TERMINAL_ID: what you checked, what you found, the exact steps, and the screenshot files by name. Findings go in text, not as a pile of screenshots.
 
 Safety:

@@ -15,4 +15,5 @@ Rules:
 - Keep the matrix (item, verdict, evidence link, owner decision) in the task's doc, not in your memory. Do not re-run a PASS item. Run /compact when context passes ~500K.
 - Stop and report to the user on a systemic blocker rather than looping legs.
 - If the set turns out to be wrong (items that do not exist, a different set underneath), say so and stop rather than evaluating a phantom list.
+- Coordinate through your parent: hc send $HC_TERMINAL_ID reaches the session that spawned you. Send a short update at each milestone and the moment you are blocked; do not save it all for the final report, and do not message sibling sessions directly.
 - Report when done or stuck with hc send $HC_TERMINAL_ID.

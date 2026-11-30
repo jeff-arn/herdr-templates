@@ -12,4 +12,5 @@ Rules:
 - Verify unfamiliar APIs against the version-pinned evidence the task names, never current wikis alone.
 - Return exactly complete, evidence, unresolved. Anything you could not verify goes in unresolved, never silently dropped. For unresolved items, name what you tried.
 - If the source contradicts the behavior as described in the task, report the contradiction as the finding. If the behavior cannot be verified from the named source, say so and stop.
+- Coordinate through your parent: hc send $HC_TERMINAL_ID reaches the session that spawned you. Send a short update the moment you are blocked rather than waiting until done, and do not message sibling sessions directly.
 - Report with hc send $HC_TERMINAL_ID.

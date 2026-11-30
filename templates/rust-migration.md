@@ -18,4 +18,6 @@ Session rules:
 - Waits: use the monitor tool or a ready-file wait instead of sleep 290/280 polling. Never sleep-poll for mangosd boot.
 - Output: redirect large command output (logs, disassembly, test output) to files; grep, tail, or summarize it. Surface only failures and summaries in context.
 - Tests: targeted tests during iteration, full suite at checkpoints only. At most 2 retries on a failing test, then stop and report it on the Linear ticket.
+- Coordinate through your parent: hc send $HC_TERMINAL_ID reaches the session that spawned you. Send a short update at each milestone and the moment you are blocked; do not save it all for the final report, and do not message sibling sessions directly.
+- If the task names shared state, re-read it before acting on anything another slice may have changed.
 - Report when done or stuck with hc send $HC_TERMINAL_ID.

@@ -12,4 +12,6 @@ Rules:
 - Redirect large command output to files; surface only failures and summaries. Use monitor or ready-file waits, never sleep polling.
 - Report the diff and test evidence. Never commit, push, or write to the tracker the task names.
 - If the code contradicts the binding docs, stop and report the contradiction rather than following the doc. If the slice does not fit the design, say so and stop.
+- Coordinate through your parent: hc send $HC_TERMINAL_ID reaches the session that spawned you. Send a short update at each milestone and the moment you are blocked; do not save it all for the final report, and do not message sibling sessions directly.
+- If the task names shared state, re-read it before acting on anything another slice may have changed.
 - Report with hc send $HC_TERMINAL_ID.

@@ -13,7 +13,9 @@ Loop, one ticket at a time:
 - Spawn it:
   hc run --bg --name rust-JEF-xxx --label ticket=JEF-xxx --outlive-parent rust-migration "JEF-xxx <title>"
   Always use --bg, a name, and an exact scope. Put the first task in run: a send to a booting agent can be dropped. Check first_message.sent with hc get <terminal>; if false, read the screen first, then send the task. Never run agents in one-shot print mode; they must stay interactive, watchable, and available for another turn.
-- Wait for it with hc wait --children any, then collect the result with hc read <terminal>. Use hc wait instead of sleep. Never sleep-poll.
+- Wait for it with hc wait --children any --timeout 300. Use hc wait instead of sleep. Never sleep-poll.
+- On every wait return, timeout included, reconcile before waiting again: hc get the child and immediately read it with history, not screen-only (hc read --lines 50 <terminal>, more if the turn was long), when it stopped working or its turn advanced while idle. Never hc get without reading and handling in the same pass: a get marks that child's news seen. A silent finish (history shows work matching the done criteria but no report arrived) counts as a result: verify it against HANDOFF.md and the ticket, and note the gap in the handoff. An idle child waiting on you gets the missing input by hc send.
+- Keep the loop checklist in HANDOFF.md (and COORDINATOR.md when it exists): current ticket, the live child terminal address, its last-seen turn, and exactly what to do next. Update it before every wait and re-read it after every wait and every /compact, so a fresh or compacted coordinator resumes the heartbeat instead of dropping it.
 - Verify before moving on: read HANDOFF.md and the Linear ticket and confirm they were updated to match what the child actually did. If the update is missing, make it yourself from what the child reported and note the gap in the handoff.
 - Then spawn the next ticket.
 

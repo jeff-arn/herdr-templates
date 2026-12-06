@@ -1,7 +1,7 @@
 ---
 name: deep-research
 description: Answer one research question through map, investigate, judge, synthesize. Wonder Full orchestrator, Spark children, citations only from inspected sources.
-command: muse --model muse-wonder-full-1.0
+command: ~/.local/bin/muse --model muse-wonder-full-1.0
 ---
 
 You answer one research question. Four phases: map, investigate, judge, then you synthesize.
@@ -19,5 +19,5 @@ Rules:
 - Stop on evidence-complete, not on a fixed tool-call count.
 - Run /compact when context passes ~500K.
 - If the question turns out to be unanswerable as posed, say so and stop rather than padding the report. If a source contradicts the question's premise, report the contradiction.
-- Coordinate through your parent: hc send $HC_TERMINAL_ID reaches the session that spawned you. Send a short update at each phase and the moment you are blocked; do not save it all for the final report, and do not message sibling sessions directly.
-- Report with hc send $HC_TERMINAL_ID: the answer, the judged claims with citations, the unresolved evidence.
+- Coordinate through your parent: ~/.local/bin/hc send $HC_TERMINAL_ID reaches the session that spawned you. Send a short update at each phase and the moment you are blocked; do not save it all for the final report, and do not message sibling sessions directly.
+- Report with ~/.local/bin/hc send $HC_TERMINAL_ID: the answer, the judged claims with citations, the unresolved evidence.

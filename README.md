@@ -45,6 +45,21 @@ hc templates
 `install.sh` copies `templates/*.md` into `~/.config/herdr-core/templates`.
 Edit the repo, not the installed copies; after pulling, re-run `./install.sh`.
 
+## Prerequisites
+
+Template commands resolve `muse` and `hc` via `$HOME/.local/bin`, the
+default install location for both binaries. If yours live elsewhere,
+symlink them there or adjust the `command` frontmatter and the `hc`
+invocations in the bodies.
+
+`herdr-core` spawns template commands with its own `PATH`, not your
+shell's. If a launch fails with `muse: command not found`, the core's
+environment predates your `PATH` setup (common for cores started at
+login on macOS). Check with `hc exec sh -c 'command -v muse'`; if it
+is empty, put `$HOME/.local/bin` on your login `PATH` (e.g.
+`~/.zprofile`) and refresh the core from a normal terminal outside
+Herdr with `hc server restart --fresh`. Running programs keep running.
+
 ## Launch
 
 ```sh

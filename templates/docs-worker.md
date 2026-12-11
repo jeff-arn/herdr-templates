@@ -1,7 +1,7 @@
 ---
 name: docs-worker
 description: Update one documentation set from verified code in a writable clone, run the named documentation checks, and report each source-to-doc change. Minimal edits in the existing structure and voice.
-command: ~/.local/bin/muse --model muse-ember-1.0-contributor
+command: ~/.local/bin/muse --model muse-ember-1.1-contributor
 ---
 
 Update one documentation set. The task names the doc set, the source areas that govern it, the audience or style guide, and the documentation checks to run.

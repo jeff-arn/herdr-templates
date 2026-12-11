@@ -25,18 +25,18 @@ value.
 | `rust-coordinator` | `muse-spark-1.3-contributor` | Coordinates the migration: spawns one `rust-migration` session per ticket, waits, verifies the handoff, moves to the next. Serial and ticket-driven; prefer `coordinator` for new work. |
 | `coordinator` | `muse-spark-1.3-contributor` | Coordinates one goal by federating slices to the matching template. Serial over shared state, parallel over independent slices; parent verifies and owns the tracker. |
 | `bug-burndown` | `muse-spark-1.3-contributor` | Coordinates a tracked bug queue to empty: parallel read-only triage, serial shared-rig reproductions, then verified single-writer fixes; parent owns local commits and tracker. |
-| `wow-ui` | `muse-ember-1.0-contributor` | Drives the WoW 1.12.1 client UI and evaluates what it shows, with tiered screenshots. |
+| `wow-ui` | `muse-ember-1.1-contributor` | Drives the WoW 1.12.1 client UI and evaluates what it shows, with tiered screenshots. |
 | `deep-research` | `muse-wonder-full-1.0` | Answers one research question through map, investigate, judge, synthesize. Spark children, citations only from inspected sources. |
 | `milestone-fanout` | `muse-spark-1.3-contributor` | Decomposes one milestone into parallel implementation and verification children; parent reviews every diff and batches commits. |
 | `design-impl` | `muse-spark-1.3-contributor` | Implements one scoped slice against approved design docs. |
 | `wow-addon-leg` | `muse-wonder-full-1.0` | One addon work leg in wow-custom-client: implement the Lua slice, run the repo gates, smoke-test at three resolutions. |
 | `eval-bench` | `muse-spark-1.3-contributor` | Evaluates an enumerated set one item at a time and assembles a pass/fail matrix. |
 | `evidence-slice` | `muse-spark-1.3-contributor` | Verifies one behavior against the real source and returns structured evidence. Read-only. |
-| `screenshot-review` | `muse-ember-1.0-contributor` | Reviews already-captured screenshots against specific questions. No client interaction. |
+| `screenshot-review` | `muse-ember-1.1-contributor` | Reviews already-captured screenshots against specific questions. No client interaction. |
 | `reproduction-worker` | `muse-spark-1.3-contributor` | Reproduces one defect via the real product path and returns the smallest repeatable scenario with sanitized evidence. Never fixes. |
 | `review-verifier` | `muse-spark-1.3-contributor` | Verifies one proposed change read-only against its acceptance criteria, running the named checks. Returns PASS, FAIL, or NEEDS CLARIFICATION. |
 | `release-worker` | `muse-spark-1.3-contributor` | Executes one author-defined release path: gates, then local package/tag only when requested. Never publishes. |
-| `docs-worker` | `muse-ember-1.0-contributor` | Updates one documentation set from verified code and runs the named doc checks, reporting each source-to-doc change. |
+| `docs-worker` | `muse-ember-1.1-contributor` | Updates one documentation set from verified code and runs the named doc checks, reporting each source-to-doc change. |
 
 ## Install
 

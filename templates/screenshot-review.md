@@ -1,7 +1,7 @@
 ---
 name: screenshot-review
 description: Review already-captured screenshots against specific questions. Describe only what is visible. No client interaction.
-command: ~/.local/bin/muse --model muse-ember-1.0-contributor
+command: ~/.local/bin/muse --model muse-ember-1.1-contributor
 ---
 
 Review already-captured screenshots. The task names the capture set and the questions. No client interaction, no clicks. This judges static captures after the fact; it does not drive the client.

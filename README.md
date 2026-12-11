@@ -33,6 +33,10 @@ value.
 | `eval-bench` | `muse-spark-1.3-contributor` | Evaluates an enumerated set one item at a time and assembles a pass/fail matrix. |
 | `evidence-slice` | `muse-spark-1.3-contributor` | Verifies one behavior against the real source and returns structured evidence. Read-only. |
 | `screenshot-review` | `muse-ember-1.0-contributor` | Reviews already-captured screenshots against specific questions. No client interaction. |
+| `reproduction-worker` | `muse-spark-1.3-contributor` | Reproduces one defect via the real product path and returns the smallest repeatable scenario with sanitized evidence. Never fixes. |
+| `review-verifier` | `muse-spark-1.3-contributor` | Verifies one proposed change read-only against its acceptance criteria, running the named checks. Returns PASS, FAIL, or NEEDS CLARIFICATION. |
+| `release-worker` | `muse-spark-1.3-contributor` | Executes one author-defined release path: gates, then local package/tag only when requested. Never publishes. |
+| `docs-worker` | `muse-ember-1.0-contributor` | Updates one documentation set from verified code and runs the named doc checks, reporting each source-to-doc change. |
 
 ## Install
 
@@ -102,6 +106,18 @@ hc run --bg --name evidence-xxx evidence-slice "<behavior and its source>"
 
 # A screenshot set to judge
 hc run --bg --name shots-xxx screenshot-review "<capture set and questions>"
+
+# One defect to reproduce through the real product path
+hc run --bg --name repro-xxx reproduction-worker "<defect report, naming build, clone, rig, and attempt budget>"
+
+# One proposed change to verify against its acceptance criteria
+hc run --bg --name verify-xxx review-verifier "<diff or commit range, naming criteria and exact checks>"
+
+# One author-defined release path, local artifacts only
+hc run --bg --name release-xxx release-worker "<release docs/script, naming version, gates, and artifacts>"
+
+# One documentation set to bring back in line with the code
+hc run --bg --name docs-xxx docs-worker "<doc set, naming governing source and doc checks>"
 ```
 
 Adapt the machine names, paths, and the repo in the templates to your own setup.

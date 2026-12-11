@@ -24,6 +24,7 @@ value.
 | `rust-review` | `muse-spark-1.3-contributor` | Read-only code review. No edits, no subagents. |
 | `rust-coordinator` | `muse-spark-1.3-contributor` | Coordinates the migration: spawns one `rust-migration` session per ticket, waits, verifies the handoff, moves to the next. Serial and ticket-driven; prefer `coordinator` for new work. |
 | `coordinator` | `muse-spark-1.3-contributor` | Coordinates one goal by federating slices to the matching template. Serial over shared state, parallel over independent slices; parent verifies and owns the tracker. |
+| `bug-burndown` | `muse-spark-1.3-contributor` | Coordinates a tracked bug queue to empty: parallel read-only triage, serial shared-rig reproductions, then verified single-writer fixes; parent owns local commits and tracker. |
 | `wow-ui` | `muse-ember-1.0-contributor` | Drives the WoW 1.12.1 client UI and evaluates what it shows, with tiered screenshots. |
 | `deep-research` | `muse-wonder-full-1.0` | Answers one research question through map, investigate, judge, synthesize. Spark children, citations only from inspected sources. |
 | `milestone-fanout` | `muse-spark-1.3-contributor` | Decomposes one milestone into parallel implementation and verification children; parent reviews every diff and batches commits. |
@@ -80,6 +81,9 @@ hc run --bg --name research-xxx deep-research "<question>"
 
 # A goal, federated to the matching template per slice
 hc run --bg --name coord-xxx --keep coordinator "<goal or Linear reference, naming state location, concurrency limit, and candidate child templates>"
+
+# A tracked bug queue, triaged on a shared rig then fixed serially
+hc run --bg --name burndown-xxx --keep bug-burndown "<tracker queue, naming repo, state location, rig and gates, oracle, and child templates>"
 
 # A milestone, decomposed in parallel
 hc run --bg --name milestone-xxx --keep milestone-fanout "<milestone>"

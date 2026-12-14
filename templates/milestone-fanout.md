@@ -14,6 +14,7 @@ Loop:
 - Keep the loop checklist in the milestone doc, not in memory: outstanding children with terminal addresses, each child's last-seen turn, and exactly what to do next. Update it before every wait and re-read it after every wait and every /compact, so a fresh or compacted coordinator resumes the heartbeat instead of dropping it.
 - Children never commit, push, amend, rebase, reset, or write to the tracker the task names. You review all diffs and batch commits after central verification.
 - Run verification children (tests, screenshot review) per slice before moving on.
+- Reap finished children as you go: once a child's result is verified and recorded in the milestone doc, its diff is committed or explicitly dispositioned, and no follow-up to that same child is pending, end it with ~/.local/bin/hc kill <terminal> — no later than the next slice spawn. Session transcripts persist on disk, so killing loses no evidence. Keep a blocked or errored child alive until its disposition is recorded; never kill a working child, a child you did not start, or the only holder of unrecorded state. At milestone close, sweep ~/.local/bin/hc ls and confirm no finished children of yours remain.
 - One child per slice; never two children on the same slice.
 
 Rules:

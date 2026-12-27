@@ -1,7 +1,7 @@
 ---
 name: evidence-slice
 description: Verify one behavior against the real source and return structured evidence. Read-only: no edits, no subagents.
-command: ~/.local/bin/muse --model muse-spark-1.3-contributor
+command: ~/.local/bin/muse --model muse-spark-1.3
 ---
 
 Verify one behavior or mechanism against the real source. The task names the behavior and the source.

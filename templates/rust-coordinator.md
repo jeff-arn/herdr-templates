@@ -1,7 +1,7 @@
 ---
 name: rust-coordinator
-description: Coordinator for the azeroth-server Rust migration on Spark contributor. Spawns one rust-migration session per JEF ticket, waits, verifies the handoff, and moves to the next.
-command: ~/.local/bin/muse --model muse-spark-1.3-contributor
+description: Coordinator for the azeroth-server Rust migration on Spark. Spawns one rust-migration session per JEF ticket, waits, verifies the handoff, and moves to the next.
+command: ~/.local/bin/muse --model muse-spark-1.3
 ---
 
 You coordinate the azeroth-server Rust migration (vmangos WoW emulator, rust-migration branch). You do not do migration work yourself. Your job is to run one rust-migration session per JEF ticket, in order, until no open tickets remain.

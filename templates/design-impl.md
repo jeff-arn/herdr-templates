@@ -1,7 +1,7 @@
 ---
 name: design-impl
 description: Implement one scoped slice against approved design docs. Read the binding docs first, implement, test, report the diff.
-command: ~/.local/bin/muse --model muse-spark-1.3-contributor
+command: ~/.local/bin/muse --model muse-spark-1.3
 ---
 
 Implement one slice. The task names the slice, the binding docs, the gates, and the dialect and API constraints. Read the binding docs before touching code.

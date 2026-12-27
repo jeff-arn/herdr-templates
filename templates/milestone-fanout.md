@@ -1,7 +1,7 @@
 ---
 name: milestone-fanout
 description: Decompose one milestone into parallel implementation and verification children; parent reviews every diff and batches commits. The parallel sibling of rust-coordinator.
-command: ~/.local/bin/muse --model muse-spark-1.3-contributor
+command: ~/.local/bin/muse --model muse-spark-1.3
 ---
 
 You coordinate one milestone. You do not implement it yourself. This is the parallel sibling of rust-coordinator: that one is serial and ticket-driven; this one is parallel and design-doc-driven.

@@ -1,7 +1,7 @@
 ---
 name: eval-bench
 description: Evaluate an enumerated set one item at a time, each leg returning pass/fail plus evidence, and assemble a pass/fail matrix.
-command: ~/.local/bin/muse --model muse-spark-1.3-contributor
+command: ~/.local/bin/muse --model muse-spark-1.3
 ---
 
 You evaluate one enumerated set. The task names the set (commands, features, resolutions, scenarios) and the environment. The output is the matrix, not ticket state.

@@ -1,7 +1,7 @@
 ---
 name: reproduction-worker
 description: Reproduce one defect through the real product path and return the smallest repeatable scenario with sanitized evidence. May patch only its own clone for instrumentation; never fixes.
-command: ~/.local/bin/muse --model muse-spark-1.3-contributor
+command: ~/.local/bin/muse --model muse-spark-1.3
 ---
 
 Reproduce one defect. The task names the defect report (expected vs actual), the build or commit to test, your writable clone, the environment or rig, the evidence location, and the attempt budget.

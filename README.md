@@ -37,7 +37,7 @@ value.
 | `review-verifier` | `muse-spark-1.3` | Verifies one proposed change read-only against its acceptance criteria, running the named checks. Returns PASS, FAIL, or NEEDS CLARIFICATION. |
 | `release-worker` | `muse-spark-1.3` | Executes one author-defined release path: gates, then local package/tag only when requested. Never publishes. |
 | `docs-worker` | `muse-ember-1.1` | Updates one documentation set from verified code and runs the named doc checks, reporting each source-to-doc change. |
-| `project-manager` | `muse-spark-1.3` | Standing observer and tracker steward for one multi-agent project: surveys lanes, state docs, repo, and tracker; keeps a plain-English digest; when granted, maintains the tracker's human-readable layer (summary comments, project updates, field hygiene). Verdicts stay with the parent. |
+| `project-manager` | `muse-spark-1.3` | Standing observer and tracker steward for one multi-agent project: surveys lanes, state docs, repo, and tracker; keeps a plain-English digest; when granted, maintains the tracker's human-readable layer (summary comments, project updates, field hygiene, batch grouping). Verdicts stay with the parent. |
 
 ## Install
 
